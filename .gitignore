@@ -6,6 +6,7 @@ __pycache__/
 venv/
 env/
 build/
+build_new/
 dist/
 dist_new/
 installer_output/

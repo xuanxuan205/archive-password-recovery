@@ -7,11 +7,19 @@ import sys
 import time
 import stat
 import subprocess
+import importlib.util
 
 if sys.platform == 'win32':
     import io
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
+
+def module_exists(name):
+    try:
+        return importlib.util.find_spec(name) is not None
+    except Exception:
+        return False
 
 def build_exe():
     print("=" * 60)
@@ -170,7 +178,7 @@ def build_exe():
         pyinstaller_args.append(f'--add-data={assets_src_path}{os.pathsep}assets')
         print(f"  [OK] 资源文件: {assets_src_path}")
     
-    print(f"  [INFO] config/ 目录不打包（运行时自动创建，存储用户认证信息）")
+    print(f"  [INFO] config/ 目录不打包（运行时自动创建，存储用户设置）")
     
     if hashcat_dir and os.path.isdir(hashcat_dir):
         pyinstaller_args.append(f'--add-data={hashcat_dir}{os.pathsep}hashcat-7.1.2')
@@ -189,21 +197,16 @@ def build_exe():
     hidden_imports = [
         'PyQt5', 'PyQt5.QtCore', 'PyQt5.QtGui', 'PyQt5.QtWidgets',
         'PyQt5.QtMultimedia', 'PyQt5.QtNetwork',
-        'zipfile', 'rarfile', 'py7zr', 'msoffcrypto', 'msoffcrypto-tool',
-        'PyPDF2', 'openpyxl', 'xlrd', 'xlwt', 'olefile',
-        'python-docx', 'python-pptx',
-        'PIL', 'PIL.Image', 'PIL.ImageTk',
+        'zipfile', 'rarfile', 'py7zr', 'msoffcrypto',
+        'PyPDF2', 'openpyxl', 'xlrd', 'olefile',
+        'docx', 'pptx',
+        'PIL', 'PIL.Image',
         'packaging', 'packaging.version', 'packaging.specifiers',
-        'numpy', 'scipy', 'scipy.sparse', 'scipy.stats',
-        'pycuda', 'pycuda.driver', 'pycuda.autoinit', 'pycuda.compiler',
+        'numpy',
         'pyopencl', 'pyopencl.cl', 'pyopencl.tools',
-        'GPUtil', 'pynvml',
-        'wmi',
-        'torch', 'torch.nn', 'torch.optim',
-        'sklearn', 'scikit-learn',
+        'pynvml', 'wmi',
         'psutil',
         'platform', 'uuid', 'hashlib', 'itertools', 'collections',
-        'collections.deque',
         'functools', 'operator', 'copy', 'pickle',
         'threading', 'queue', 'json', 'time', 'os', 'sys', 'io',
         'csv',
@@ -211,11 +214,13 @@ def build_exe():
         'multiprocessing.dummy', 'multiprocessing.context',
         'concurrent.futures', 'concurrent.futures.thread',
         'concurrent.futures.process', 'concurrent.futures._base',
-        'pkg_resources', 'setuptools', 'jaraco.text',
         'Crypto', 'Crypto.Cipher', 'Crypto.Hash', 'cryptography',
         'cryptography.hazmat', 'cryptography.hazmat.primitives',
+        'utils.data_queue',
         'utils.security_check',
         'utils.password_strength',
+        'utils.preview_manager',
+        'utils.preview_window',
         'cracker.zip_cracker', 'cracker.rar_cracker', 'cracker.sevenz_cracker',
         'cracker.office_cracker', 'cracker.pdf_cracker',
         'cracker.gpu_accelerator', 'cracker.ai_predictor',
@@ -231,28 +236,19 @@ def build_exe():
         'crack_window',
         'personalization_dialog',
     ]
+    for optional_import in ['pycuda', 'pycuda.driver', 'pycuda.autoinit', 'pycuda.compiler', 'GPUtil']:
+        if module_exists(optional_import):
+            hidden_imports.append(optional_import)
     
     for imp in hidden_imports:
         pyinstaller_args.append(f'--hidden-import={imp}')
     
-    pyinstaller_args.append('--collect-data=setuptools')
-    pyinstaller_args.append('--collect-data=jaraco.text')
-    pyinstaller_args.append('--collect-all=setuptools')
-    
-    pyinstaller_args.append('--collect-data=pkg_resources')
-    
-    pyinstaller_args.append('--collect-data=PyQt5')
-    pyinstaller_args.append('--collect-binaries=PyQt5')
-    
     pyinstaller_args.append('--collect-data=PIL')
-    
-    
-    pyinstaller_args.append('--collect-data=sklearn')
 
     pyinstaller_args.append('--collect-data=numpy')
 
     print(f"  [OK] 已添加 {len(hidden_imports)} 个隐藏导入")
-    print(f"  [OK] 已添加数据文件收集（setuptools, jaraco.text, pkg_resources, PyQt5, PIL, sklearn, numpy）")
+    print(f"  [OK] 已添加数据文件收集（PIL, numpy）")
     
     dist_path = os.path.abspath('dist_new')
     work_path = os.path.abspath('build_new')
@@ -362,7 +358,7 @@ def build_exe():
             print(f"总大小: {size_mb:.2f} MB")
         
         print("\n提示: 要创建压缩安装包，请运行:")
-        print("  python build_installer.py")
+        print("  iscc installer.iss")
         print("  或手动使用 Inno Setup 编译 installer.iss")
     except Exception as e:
         print(f"[WARN] 计算大小失败: {e}")

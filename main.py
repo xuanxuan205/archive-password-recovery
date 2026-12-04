@@ -4663,7 +4663,7 @@ class SuperCrackerApp(QMainWindow):
             
             <h3 id="feature_update">6.5 本地帮助</h3>
             <ul>
-                <li><strong>本地运行</strong>：本版本不连接服务器，所有功能在本机完成</li>
+                <li><strong>本地运行</strong>：本版本完全离线，所有功能在本机完成</li>
                 <li><strong>技术支持</strong>：可通过“关于”窗口查看作者与联系方式</li>
             </ul>
             

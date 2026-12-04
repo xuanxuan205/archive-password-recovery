@@ -276,6 +276,7 @@ archive-password-recovery/
 ├─ build.py                    PyInstaller 打包脚本
 ├─ main.spec                   PyInstaller 配置
 ├─ installer.iss               Inno Setup 安装包脚本
+├─ 安装说明.txt                安装包内显示的使用说明
 ├─ version.txt                 Windows 版本资源
 ├─ create_icon.py              图标生成脚本
 ├─ simple_test.py              模块加载与核心功能冒烟测试
@@ -973,7 +974,7 @@ iscc installer.iss
 
 输出目录：`installer_output/`
 
-安装包脚本会读取 `version.txt` 中的版本信息。编译与安装可能需要管理员权限。
+安装包脚本会读取 `version.txt` 中的版本信息，并附带 `README.md`、`LICENSE`、`安装说明.txt`。安装前会显示 MIT 许可证与使用说明。编译与安装可能需要管理员权限。
 
 ### 版本资源
 

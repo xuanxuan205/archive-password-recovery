@@ -10,10 +10,7 @@ openpyxl>=3.0.0
 python-pptx>=0.6.21
 xlrd>=2.0.1
 
-torch>=2.0.0
 numpy>=1.24.0
-scikit-learn>=1.0.0
-tqdm>=4.65.0
 
 GPUtil>=1.4.0
 pynvml>=11.5.0
@@ -25,8 +22,6 @@ Pillow>=9.0.0
 wmi>=1.5.1; sys_platform == "win32"
 
 packaging>=21.0
-
-scipy>=1.9.0
 
 pyinstaller>=5.0.0
 
