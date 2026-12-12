@@ -26,6 +26,7 @@
 
 - [使用公告](#使用公告)
 - [这个工具是什么](#这个工具是什么)
+- [界面预览](#界面预览)
 - [功能一览](#功能一览)
 - [支持的文件类型](#支持的文件类型)
 - [技术栈](#技术栈)
@@ -140,6 +141,29 @@
 - 不是“一键秒破”：密码长度每增加一位，组合数按字符集大小指数增长；
 - 不是“万能解密”：能否恢复取决于文件实际使用的加密方式与依赖库支持范围；
 - 不是“绕过权限”的工具：它只做密码猜测与验证，不修改文件、不提取密钥、不攻击他人系统。
+
+---
+
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/main-window.png" alt="压缩包密码恢复工具主界面" width="900">
+</p>
+
+<p align="center"><sub>主界面：文件选择、破解模式、参数设置、强度预估、结果与日志</sub></p>
+
+<table>
+  <tr>
+    <td width="42%" align="center">
+      <img src="docs/screenshots/crack-window.png" alt="破解窗口" width="360"><br>
+      <sub>破解窗口：进度、速度、GPU / CPU 监控与实时日志</sub>
+    </td>
+    <td width="58%" align="center">
+      <img src="docs/screenshots/documentation.png" alt="使用文档" width="560"><br>
+      <sub>使用文档：目录导航、模式说明、参数与常见问题</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -319,6 +343,8 @@ archive-password-recovery/
 │  ├─ ecg_waveform.py          波形控件
 │  ├─ guide_manager.py         新手引导
 │  └─ security_check.py        运行环境自检
+├─ docs/
+│  └─ screenshots/             README 界面截图
 ├─ assets/                     界面资源（占位）
 ├─ dictionaries/               外部字典目录（占位）
 ├─ crack_progress/             运行时生成：进度文件
